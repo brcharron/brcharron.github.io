@@ -28,6 +28,11 @@ main.content h2 .header-section-number { opacity: 1; color: $link-color; }
 #quarto-document-content > header .quarto-title h1.title { font-size: 2.3rem; }
 /* Tables: clear space before the text that follows. */
 main.content table.table { margin-bottom: 2rem; }
+/* On phones: compact tables, which scroll on their own if they are still too wide. */
+@media (max-width: 575.98px) {
+  main.content table.table { display: block; overflow-x: auto; font-size: .82rem; }
+  main.content table.table > :not(caption) > * > * { padding: .4rem .3rem; }
+}
 /* Diagram labels keep centred text, without hyphenation. */
 main.content svg.mermaid-js p { text-align: center; hyphens: manual; }
 /* Diagram frames: an outline in the accent color, title above it, between the incoming arrows. */
@@ -55,6 +60,9 @@ main.content div.quarto-post .metadata { order: 0; flex-basis: auto; margin: 0; 
 main.content div.quarto-post .body { order: 1; flex-basis: auto; }
 main.content div.quarto-post .body h3.listing-title { margin-bottom: .4rem; }
 main.content div.quarto-post .body h3.listing-title a { font-size: 1.4rem; font-weight: 700; }
+/* Date and reading time: full width, so they stay on one line on phones. */
+#title-block-header.quarto-title-block.default .quarto-title-meta { grid-template-columns: 1fr; }
+.reading-time { white-space: nowrap; }
 /* Reading progress on dated pages (the notes): a thin line at the top of the window, over the menu. */
 @supports (animation-timeline: scroll()) {
   @media screen {
