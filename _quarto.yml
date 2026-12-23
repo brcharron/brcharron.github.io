@@ -36,6 +36,10 @@ format:
       dark: [cosmo, styles/dark.scss, styles/common.scss]
     respect-user-color-scheme: true
     html-math-method: mathjax
+    # Visit counts, without cookies. Dashboard: https://brcharron.goatcounter.com
+    include-after-body:
+      - text: |
+          <script data-goatcounter="https://brcharron.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 execute:
   enabled: false
