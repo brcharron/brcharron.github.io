@@ -48,6 +48,15 @@ main.content svg.mermaid-js .cluster.title-right-narrow .cluster-label foreignOb
 main.content svg.mermaid-js .node.frame-title rect { fill: none !important; stroke: none !important; }
 main.content svg.mermaid-js .node.frame-title .label foreignObject { overflow: visible; transform: translate(0, -20px); }
 main.content svg.mermaid-js .node.frame-title .label :is(span, p) { color: $link-color !important; }
+/* Profile page: no name in the menu, since it is under the photo. */
+body:has(div.quarto-about-trestles) #quarto-header .navbar-brand-container { visibility: hidden; }
+/* Profile page on phones and narrow windows: space above the photo, small link buttons in a row (they wrap if needed). */
+@media (max-width: 991.98px) {
+  body div.quarto-about-trestles { padding-top: 2rem !important; }
+  body div.quarto-about-trestles .about-entity { padding-right: 0; }
+  body div.quarto-about-trestles .about-entity .about-links { flex-flow: row wrap; justify-content: center; gap: .6em .45em; }
+  body div.quarto-about-trestles .about-entity .about-link { font-size: .8em; padding: .35em .5em; border-radius: 4px; white-space: nowrap; }
+}
 /* Profile page: the three links on one line. */
 @media (min-width: 992px) {
   body div.quarto-about-trestles .about-entity { flex-basis: 46%; }

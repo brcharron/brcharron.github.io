@@ -29,3 +29,5 @@ about:
 I am a Senior Applied Scientist at Amazon, based in Paris. I build production machine learning systems, currently around LLM agents and process optimization, with a background in reinforcement learning, bandits, learning-to-rank and causal inference.
 
 Before that, I led research on automated decision systems at Rakuten in Tokyo. I hold a PhD in physics from the University of Tokyo and an engineering degree from École Polytechnique.
+
+I share some of what I learn in my [notes](notes/index.qmd).
