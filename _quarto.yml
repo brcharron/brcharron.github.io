@@ -36,6 +36,8 @@ format:
       dark: [cosmo, styles/dark.scss, styles/common.scss]
     respect-user-color-scheme: true
     html-math-method: mathjax
+    template-partials: [templates/title-metadata.html]
+    filters: [templates/reading-time.lua]
     # Visit counts, without cookies. Dashboard: https://brcharron.goatcounter.com
     include-after-body:
       - text: |
