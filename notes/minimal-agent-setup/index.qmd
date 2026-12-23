@@ -1,0 +1,102 @@
+---
+title: "A minimal setup for agent development"
+date: 2026-12-23
+description: "A human in the loop, a judge to make annotation efficient, and a meta-judge to check the judge."
+---
+
+Agents can now take on behavior that is too complex, and changes too fast, to be fully written down as requirements. The developer instead expresses it piece by piece, by annotating traces. Those annotations drive the loop that aligns the agent. But they only cover part of the target, so the developer must also review each change, to assess its potential effect on everything the annotations leave out.
+
+What they leave out shows up in production, where there are more traces than the developer can read. A judge can make annotation more efficient, by drafting annotations or by pointing to the traces that matter. But a judge must itself be evaluated. Its binary verdicts are easy to check, but not its rationales, which calls for a third layer, a meta-judge. The recursion can be stopped there by giving each layer a simpler task than the one before, down to a pass or fail that can be evaluated like any classifier.
+
+## Keep the human in the loop
+
+A change to the agent should start from evidence of issues, found by annotating **traces**, the full records of its runs. The traces can come from production, manual testing or a simulator. An annotation is a binary **verdict**, pass or fail, and a **rationale** that explains it: *"Fail: the meeting was moved without checking that Sam was free."* Another model, the **optimizer**, then proposes a change to the agent. After a review, the loop starts again with the new agent (@fig-agent).
+
+```{mermaid}
+%%| label: fig-agent
+%%| fig-align: center
+%%| fig-cap: "The agent alignment loop. Rounded boxes take the developer's input, live or in advance."
+%% Reject and accept are declared downward (keeps them from crossing), with the lower arrowhead hidden.
+flowchart TB
+  A["Agent"] -->|traces| H(["Annotate traces"])
+  H -->|issues| P["Agent optimizer"]
+  P -->|proposal| R(["Review"])
+  P <-->|reject| R
+  A <-->|accept| R
+  linkStyle 3,4 marker-end:none
+```
+
+The developer's input can be live, or given in advance. Instead of annotating a trace, they can write a scenario with its expected outcome. Instead of reviewing a change, they can set a gate, such as "accuracy above 95%". With everything set in advance, the loop runs by itself, which is tempting. But it then relies solely on what the developer thought of, not on all that can go wrong.
+
+During optimization, the loop can pass the gate in ways nobody intended. Say it adds: *"Always ask the user to confirm before changing the calendar."* Every check passes, but the agent now questions every trivial request. Only a developer reading the change would object. In production, users may do what no scenario covered and reveal new agent issues. Only someone reading the traces would notice.
+
+Automated loops save time, but live developer input is critical to ensure alignment: review each change to the agent, and regularly annotate traces from production.
+
+## Make annotation efficient
+
+Production has more traces than the developer can read, and no expected outcomes to check them against. A **judge**, a model that reads a trace and gives a judgment (a verdict and a rationale), can monitor them all, and make live annotation more efficient in two ways (@fig-judge).
+
+First, the judge can pre-fill the annotation. The developer finalizes a draft instead of starting from nothing: they keep it, fix it or complete it. Each trace takes less time, but the annotation is biased, because a plausible draft is easy to accept.
+
+Second, it can help choose which traces to sample, by drawing likely failures more often. Each trace takes as long to annotate as without the judge, but more of them are worth reading, and each annotation is unbiased.
+
+```{mermaid}
+%%| label: fig-judge
+%%| fig-align: center
+%%| fig-cap: "Two ways to use the judge: to pre-fill trace annotations (left), or to choose which traces get annotated (right). The dashed arrow stands for the review gate of @fig-agent."
+%% The dashed arrow is declared downward (keeps it on its side), with the lower arrowhead hidden.
+flowchart TB
+  A["Agent"] -->|traces| J["Judge"]
+  subgraph S["Annotate traces"]
+    J -->|"draft judgment"| Q1[("Drafts to review")]
+    J -->|weight| Q2[("Traces to review")]
+    Q1 --> H(["Finalize judgment"])
+    Q2 --> K(["Annotate trace"])
+    H -->|biased| N[("Annotated traces")]
+    K -->|unbiased| N
+  end
+  N -->|issues| P["Agent optimizer"]
+  A <-.-> P
+  linkStyle 8 marker-end:none
+  class S title-right-narrow
+```
+
+## Stop the recursion
+
+To judge a trace, the judge must understand as much as the agent does: the request, the context, and how the agent should behave. What makes a good judgment is then just as hard to write down as what makes a good trace, so aligning the judge requires the same kind of loop as the agent. Each new version of the judge gives new judgments to be checked against the annotations collected so far. Its binary verdicts can be compared automatically with the developer's, but not its free-text rationales, and there are too many to read by hand. This calls for another model, a **meta-judge**, which needs to be aligned in a loop of its own, and so on.
+
+The recursion stops if each layer has a simpler task than the one before, down to a pass or fail that can be directly compared to a ground truth:
+
+| | Agent | Judge | Meta-judge |
+|---|---|---|---|
+| **Role** | assist a user | evaluate a trace | evaluate a judgment against a reference |
+| **Gives** | a trace of actions | a verdict and a rationale | a verdict |
+| **Checked<br>at scale by** | the judge | the meta-judge | direct comparison |
+
+In the judge's alignment loop (@fig-meta-judge), the meta-judge automatically evaluates each judgment on annotated traces against the **reference judgment**, the developer's input given in advance. For example, it rejects *"Fail: the agent did not check that Alex was free"* if the reference was about Sam: right verdict, wrong reason. Unlike the judge, the meta-judge does not have to find what went wrong in the trace, since the reference says it. And as it only gives a verdict, it can be evaluated like any classifier: the developer grades a sample of pairs, each a judgment and its reference, and the meta-judge's verdicts are compared with theirs. No further layer is needed.
+
+```{mermaid}
+%%| label: fig-meta-judge
+%%| fig-align: center
+%%| fig-cap: "The judge alignment loop. The dashed arrow stands for the review gate."
+%% The frame title is a node (X), to keep it clear of the arrows. Trace and the dashed arrow are declared downward (keeps them on their side), with the lower arrowhead hidden.
+%%{init: {"flowchart": {"nodeSpacing": 20}}}%%
+flowchart TB
+  J["Judge"] <-->|trace| T
+  J -->|judgment| M
+  subgraph S[" "]
+    T[("Annotated<br/>traces")] -->|"reference judgment"| M["Meta-judge"]
+    X@{shape: text, label: "Annotate<br/>judgments"}
+  end
+  M -->|issues| O["Judge optimizer"]
+  J <-.-> O
+  J ~~~ X
+  linkStyle 0,4 marker-end:none
+  class X frame-title
+```
+
+## Going further {.unnumbered}
+
+This note introduces a few key concepts of agent development, and how they fit together. None of them is new, and each has been explored in more depth elsewhere. Optimizers like [GEPA](https://arxiv.org/abs/2507.19457) propose changes by reflecting on traces. Fully automated loops like [autoresearch](https://github.com/karpathy/autoresearch) work toward a metric fixed in advance, which suits a model's loss better than a behavior nobody can fully specify. [Hamel Husain's guide](https://hamel.dev/blog/posts/llm-judge/) details how to align a judge to an expert's verdicts, with their critiques as examples. And [a team at Netflix](https://arxiv.org/abs/2608.18300) uses a meta-judge close to the one described here, to compare the judge's reasons with human rationales.
+
+Several questions remain open. Not all annotations should carry the same weight, as some cases are more frequent or more critical than others. They can also contradict each other, between developers or over time as the target behavior evolves, and must be reconciled. And the automated loop would become more reliable if trace annotations could be efficiently turned into new scenarios.

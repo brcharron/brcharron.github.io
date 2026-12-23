@@ -1,0 +1,41 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - fonts/
+
+website:
+  title: "Bruno Charron"
+  site-url: https://brcharron.github.io
+  description: "Senior Applied Scientist at Amazon, working on LLM agents and process optimization."
+  favicon: images/favicon.svg
+  open-graph: true
+  twitter-card:
+    card-style: summary
+  search: false
+  navbar:
+    search: false
+    right:
+      - text: Notes
+        href: notes/index.qmd
+
+format:
+  html:
+    number-sections: true
+    toc: true
+    toc-location: left
+    toc-title: "Contents"
+    grid:
+      sidebar-width: 240px
+      body-width: 760px
+      margin-width: 0px
+    link-external-newwindow: true
+    css: styles/fonts.css
+    theme:
+      light: [cosmo, styles/light.scss, styles/common.scss]
+      dark: [cosmo, styles/dark.scss, styles/common.scss]
+    respect-user-color-scheme: true
+    html-math-method: mathjax
+
+execute:
+  enabled: false

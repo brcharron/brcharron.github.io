@@ -1,0 +1,57 @@
+/*-- scss:defaults --*/
+$web-font-path: false;
+$font-family-sans-serif: "IBM Plex Sans", system-ui, sans-serif;
+$font-size-root: 17px;
+
+/*-- scss:rules --*/
+main.content { font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.05rem; line-height: 1.6; }
+h2, h3 { font-weight: 400; }
+.quarto-title h1.title { font-weight: 600; }
+strong, b { font-weight: 700; }
+.navbar { border-bottom: 1px solid rgba(127,127,127,.25); }
+/* Diagram captions, centred under their figure. */
+figure.figure figcaption { text-align: center; }
+/* A dot after section numbers. */
+.header-section-number::after { content: "."; }
+/* Section headers: the title font, in the text colour. */
+main.content h2 { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 700; font-size: 1.4rem; border-bottom: none; margin-top: 3.2rem; }
+/* The line under a note's title. */
+/* Descriptions are only for link previews and the list of notes. */
+#title-block-header.quarto-title-block.default .description { display: none; }
+main.content h2 .header-section-number { opacity: 1; color: $link-color; }
+/* Note titles in the accent colour (not the name on the profile page). */
+#quarto-document-content > header .quarto-title h1.title { color: $link-color; }
+/* Justified paragraphs, hyphenated to avoid wide gaps; left-aligned on narrow screens. */
+@media (min-width: 576px) { main.content p, main.content li { text-align: justify; hyphens: auto; } }
+/* Contents at the left edge of the page, rather than beside the text. */
+@media (min-width: 992px) { #quarto-sidebar { grid-column: screen-start / body-start !important; justify-self: start; margin-left: 1rem; } }
+#quarto-document-content > header .quarto-title h1.title { font-size: 2.3rem; }
+/* Tables: clear space before the text that follows. */
+main.content table.table { margin-bottom: 2rem; }
+/* Diagram labels keep centred text, without hyphenation. */
+main.content svg.mermaid-js p { text-align: center; hyphens: manual; }
+/* Diagram frames: an outline in the accent color, title above it, between the incoming arrows. */
+main.content svg.mermaid-js .cluster rect { fill: none !important; stroke: $link-color !important; stroke-dasharray: 5 4; }
+main.content svg.mermaid-js .cluster-label foreignObject { overflow: visible; transform: translate(0, -28px); }
+main.content svg.mermaid-js .cluster-label :is(span, p) { color: $link-color !important; white-space: nowrap; }
+main.content svg.mermaid-js .edgeLabel, main.content svg.mermaid-js .edgeLabel :is(p, span), main.content svg.mermaid-js .labelBkg { background-color: $body-bg !important; }
+/* For a diagram whose incoming arrow is centered: frame title inside, top right ("class S title-right"). */
+main.content svg.mermaid-js .cluster.title-right .cluster-label foreignObject { transform: translate(130px, 4px); }
+/* Same, for a narrower frame ("class S title-right-narrow"). */
+main.content svg.mermaid-js .cluster.title-right-narrow .cluster-label foreignObject { transform: translate(126px, 4px); }
+/* A frame title drawn as a node, when the arrows leave no room for the real one ("class X frame-title"). */
+main.content svg.mermaid-js .node.frame-title rect { fill: none !important; stroke: none !important; }
+main.content svg.mermaid-js .node.frame-title .label foreignObject { overflow: visible; transform: translate(0, -20px); }
+main.content svg.mermaid-js .node.frame-title .label :is(span, p) { color: $link-color !important; }
+/* Profile page: the three links on one line. */
+@media (min-width: 992px) {
+  body div.quarto-about-trestles .about-entity { flex-basis: 46%; }
+  body div.quarto-about-trestles .about-entity .about-links { flex-wrap: nowrap; column-gap: .5em; }
+  body div.quarto-about-trestles .about-entity .about-link { white-space: nowrap; }
+}
+/* List of notes: date above the title, over the full width. */
+main.content div.quarto-post.image-right { flex-direction: column; gap: .2rem; }
+main.content div.quarto-post .metadata { order: 0; flex-basis: auto; margin: 0; padding: 0; opacity: .72; }
+main.content div.quarto-post .body { order: 1; flex-basis: auto; }
+main.content div.quarto-post .body h3.listing-title { margin-bottom: .4rem; }
+main.content div.quarto-post .body h3.listing-title a { font-size: 1.4rem; font-weight: 700; }
