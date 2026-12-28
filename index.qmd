@@ -1,6 +1,12 @@
 ---
 title: "Bruno Charron"
 pagetitle: "Bruno Charron"
+description: "Senior Applied Scientist at Amazon, working on LLM agents and process optimization."
+format:
+  html:
+    include-in-header:
+      - text: |
+          <meta name="google-site-verification" content="oiQDpbZfuYdHj6_XVCbG-oAnpl33rP1iCBqAvrzxA_k" />
 image: images/photo.jpg
 image-alt: "Portrait of Bruno Charron"
 toc: false

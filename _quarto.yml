@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  post-render: templates/sitemap.lua
   resources:
     - fonts/
 
@@ -37,7 +38,7 @@ format:
     respect-user-color-scheme: true
     html-math-method: mathjax
     template-partials: [templates/title-metadata.html]
-    filters: [templates/reading-time.lua]
+    filters: [templates/reading-time.lua, templates/canonical.lua]
     # Visit counts, without cookies. Dashboard: https://brcharron.goatcounter.com
     include-after-body:
       - text: |
